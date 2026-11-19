@@ -1,9 +1,12 @@
 "use client";
+import { useModalStore } from "@/store/modalStore";
 import { Button } from "../Button/Button";
+import { ModalTypes } from "@/types/modalTypes";
 
 export default function HeaderControls() {
   const handleLogIn = () => {
-    console.log("LogIn");
+    useModalStore.getState().openModal(ModalTypes.logIn);
+    console.log("login success");
   };
 
   const handleSignUp = () => {
