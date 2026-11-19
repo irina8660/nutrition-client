@@ -1,0 +1,27 @@
+@use "./palette" as *;
+
+// =============================================================================
+// ТЕМЫ — раскладка палитры по ролям (semantic tokens)
+// Компоненты используют только эти имена: var(--color-bg), var(--color-accent)…
+// =============================================================================
+
+:root,
+[data-theme="light"] {
+  --color-bg: #{$palette-cream};
+  --color-fg: #{$palette-forest};
+  --color-muted: #{$palette-sage};
+  --color-accent: #{$palette-rose};
+  --color-accent-deep: #{$palette-wine};
+  --color-surface: #{$palette-cream};
+  --color-border: #{$palette-sage};
+}
+
+[data-theme="dark"] {
+  --color-bg: #{$palette-forest};
+  --color-fg: #{$palette-cream};
+  --color-muted: #{$palette-sage};
+  --color-accent: #{$palette-rose};
+  --color-accent-deep: #{$palette-wine};
+  --color-surface: #{$palette-wine};
+  --color-border: #{$palette-sage};
+}

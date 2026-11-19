@@ -1,0 +1,68 @@
+@use "../styles/variables" as *;
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-lg;
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+
+.card {
+  width: min(100%, 36rem);
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.description {
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+.status {
+  color: var(--color-accent);
+  font-size: 0.95rem;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+}
+
+.swatch {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--color-border);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+}
+
+.button {
+  border: 1px solid var(--color-accent);
+  background: transparent;
+  color: var(--color-accent);
+  padding: $space-sm $space-md;
+  font: inherit;
+  cursor: pointer;
+}
+
+.buttonPrimary {
+  composes: button;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  border-color: var(--color-accent);
+}
