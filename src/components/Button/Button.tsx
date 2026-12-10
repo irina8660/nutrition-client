@@ -1,11 +1,13 @@
+import type { ReactNode } from "react";
 import cn from "classnames";
 import s from "./Button.module.scss";
 
 interface IButtonProps {
-  children: string;
+  children: ReactNode;
   primary?: boolean;
   disabled?: boolean;
-  onClick: () => void;
+  onClick?: () => void;
+  type?: "button" | "submit" | "reset";
 }
 
 export const Button: React.FC<IButtonProps> = ({
@@ -13,6 +15,7 @@ export const Button: React.FC<IButtonProps> = ({
   primary = true,
   disabled = false,
   onClick,
+  type = "button",
 }) => {
   return (
     <button
@@ -22,6 +25,7 @@ export const Button: React.FC<IButtonProps> = ({
         disabled && s.disabled,
       )}
       onClick={onClick}
+      type={type}
     >
       {children}
     </button>

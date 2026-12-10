@@ -40,7 +40,17 @@ export const Modal: React.FC<IModalProps> = ({
       )}
     >
       <div className={styles.overlay} onClick={closeModal} />
-      <div className={cn(styles.content, styles[variant])}>{children}</div>
+      <div className={cn(styles.content, styles[variant])}>
+        <button
+          type="button"
+          className={styles.close}
+          onClick={closeModal}
+          aria-label="Close"
+        >
+          <span className={styles.closeIcon} aria-hidden />
+        </button>
+        {children}
+      </div>
     </div>,
     root,
   );

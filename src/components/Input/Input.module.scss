@@ -1,0 +1,109 @@
+.field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  width: 100%;
+  padding-bottom: 14px;
+}
+
+.label {
+  margin-bottom: 0.05rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-fg);
+}
+
+.required {
+  margin-left: 0.15rem;
+  color: var(--color-accent);
+}
+
+.control {
+  position: relative;
+  width: 100%;
+}
+
+.input {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-fg);
+  font: inherit;
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &::placeholder {
+    color: var(--color-muted);
+  }
+
+  &:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px
+      color-mix(in srgb, var(--color-accent) 25%, transparent);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.inputWithToggle {
+  padding-right: 2.5rem;
+}
+
+.toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.55rem;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: color 0.15s ease;
+
+  &:hover:not(:disabled) {
+    color: var(--color-fg);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.toggleIcon {
+  width: 1.05rem;
+  height: auto;
+}
+
+.hasError {
+  .input {
+    border-color: var(--color-accent-deep);
+
+    &:focus {
+      box-shadow: 0 0 0 3px
+        color-mix(in srgb, var(--color-accent-deep) 25%, transparent);
+    }
+  }
+}
+
+.error {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  font-size: 0.75rem;
+  color: var(--color-accent-deep);
+}

@@ -1,0 +1,51 @@
+{
+  "Header": {
+    "home": "Головна",
+    "products": "Продукти",
+    "booking": "Запис",
+    "clientArea": "Особистий кабінет",
+    "logIn": "Увійти",
+    "signUp": "Реєстрація",
+    "hello": "Привіт",
+    "logOut": "Вийти"
+  },
+  "SignUp": {
+    "title": "Реєстрація",
+    "name": "Імʼя",
+    "email": "Email",
+    "password": "Пароль",
+    "confirmPassword": "Підтвердіть пароль",
+    "namePlaceholder": "Введіть імʼя",
+    "emailPlaceholder": "Введіть email",
+    "passwordPlaceholder": "Введіть пароль",
+    "confirmPasswordPlaceholder": "Повторіть пароль",
+    "submit": "Зареєструватися",
+    "haveAccount": "Вже є акаунт?",
+    "goToLogIn": "Увійти",
+    "errors": {
+      "required": "Обовʼязкове поле",
+      "nameMin": "Мінімум 2 символи",
+      "nameFormat": "Тільки літери, дефіс або апостроф",
+      "email": "Некоректний email",
+      "passwordMin": "Мінімум 8 символів",
+      "passwordStrength": "Потрібні велика літера, мала літера та цифра",
+      "passwordMismatch": "Паролі не збігаються"
+    }
+  },
+  "LogIn": {
+    "title": "Вхід",
+    "email": "Email",
+    "password": "Пароль",
+    "emailPlaceholder": "Введіть email",
+    "passwordPlaceholder": "Введіть пароль",
+    "submit": "Увійти",
+    "haveAccount": "Немає акаунту?",
+    "goToSignUp": "Реєстрація",
+    "errors": {
+      "required": "Обовʼязкове поле",
+      "email": "Некоректний email",
+      "passwordMin": "Мінімум 8 символів",
+      "passwordStrength": "Потрібні велика літера, мала літера та цифра"
+    }
+  }
+}

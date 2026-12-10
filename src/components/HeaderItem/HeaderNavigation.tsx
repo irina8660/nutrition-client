@@ -1,33 +1,58 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+import cn from "classnames";
 import s from "./HeaderNavigation.module.scss";
 
 const HEADER_MENU_ITEMS = [
   {
-    label: "home",
+    key: "home",
     href: "/",
   },
   {
-    label: "products",
+    key: "products",
     href: "/products",
   },
   {
-    label: "booking",
+    key: "booking",
     href: "/booking",
   },
   {
-    label: "client area",
+    key: "clientArea",
     href: "/client-area",
   },
-];
+] as const;
+
+const isActivePath = (pathname: string, href: string) => {
+  if (href === "/") {
+    return pathname === "/";
+  }
+
+  return pathname === href || pathname.startsWith(`${href}/`);
+};
 
 export default function HeaderNavigation() {
+  const pathname = usePathname();
+  const t = useTranslations("Header");
+
   return (
     <nav className={s.nawWrapper}>
-      {HEADER_MENU_ITEMS.map((item) => (
-        <Link key={item.label} href={item.href} className={s.HeaderMenuItem}>
-          {item.label}
-        </Link>
-      ))}
+      {HEADER_MENU_ITEMS.map((item) => {
+        const isActive = isActivePath(pathname, item.href);
+
+        return (
+          <Link
+            key={item.key}
+            href={item.href}
+            className={cn(s.HeaderMenuItem, isActive && s.active)}
+            aria-current={isActive ? "page" : undefined}
+          >
+            {t(item.key)}
+          </Link>
+        );
+      })}
     </nav>
   );
 }

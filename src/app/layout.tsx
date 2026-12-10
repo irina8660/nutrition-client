@@ -1,26 +1,35 @@
 import type { Metadata } from "next";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale } from "next-intl/server";
 import { AppProviders } from "@/providers/AppProviders";
 import "@/styles/globals.scss";
 import Header from "@/components/Header/Header";
 import { ModalsHandler } from "@/components/ModalsHandler/ModalsHandler";
+import styles from "./layout.module.scss";
 
 export const metadata: Metadata = {
   title: "Nutrition Client",
   description: "Nutrition platform client",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await getLocale();
+
   return (
-    <html lang="ru" data-theme="light">
+    <html lang={locale} data-theme="light">
       <body>
-        <ModalsHandler />
-        <Header />
-        <AppProviders>{children}</AppProviders>
-        <div id="modal-root" />
+        <NextIntlClientProvider>
+          <ModalsHandler />
+          <div className={styles.shell}>
+            <Header />
+            <AppProviders>{children}</AppProviders>
+          </div>
+          <div id="modal-root" />
+        </NextIntlClientProvider>
       </body>
     </html>
   );

@@ -1,0 +1,36 @@
+.wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+}
+
+.userControls {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.greeting {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-fg);
+  white-space: nowrap;
+}
+
+.greetingName {
+  font-weight: 650;
+}
+
+.logOutContent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.logOutIcon {
+  width: 0.95rem;
+  height: 0.95rem;
+}

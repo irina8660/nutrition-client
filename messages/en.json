@@ -1,0 +1,51 @@
+{
+  "Header": {
+    "home": "Home",
+    "products": "Products",
+    "booking": "Booking",
+    "clientArea": "Client area",
+    "logIn": "Log in",
+    "signUp": "Sign up",
+    "hello": "Hello",
+    "logOut": "Log out"
+  },
+  "SignUp": {
+    "title": "Sign up",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "namePlaceholder": "Enter your name",
+    "emailPlaceholder": "Enter your email",
+    "passwordPlaceholder": "Enter your password",
+    "confirmPasswordPlaceholder": "Confirm your password",
+    "submit": "Sign up",
+    "haveAccount": "Already have an account?",
+    "goToLogIn": "Log in",
+    "errors": {
+      "required": "This field is required",
+      "nameMin": "At least 2 characters",
+      "nameFormat": "Only letters, hyphen or apostrophe",
+      "email": "Invalid email",
+      "passwordMin": "At least 8 characters",
+      "passwordStrength": "Need uppercase, lowercase and a digit",
+      "passwordMismatch": "Passwords do not match"
+    }
+  },
+  "LogIn": {
+    "title": "Log in",
+    "email": "Email",
+    "password": "Password",
+    "emailPlaceholder": "Enter your email",
+    "passwordPlaceholder": "Enter your password",
+    "submit": "Log in",
+    "haveAccount": "Don't have an account?",
+    "goToSignUp": "Sign up",
+    "errors": {
+      "required": "This field is required",
+      "email": "Invalid email",
+      "passwordMin": "At least 8 characters",
+      "passwordStrength": "Need uppercase, lowercase and a digit"
+    }
+  }
+}
