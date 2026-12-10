@@ -6,15 +6,15 @@ import { useEffect } from "react";
 
 export const AuthBootstrap = () => {
   useEffect(() => {
-      const restoreAuthSession = async() => {
-          try { 
-              await fetchUserInfo();
-        
-          } catch {
-              useAuthStore.getState().clear();
-        
-    }
-      } void restoreAuthSession();
+    const restoreAuthSession = async () => {
+      try {
+        await fetchUserInfo();
+      } catch {
+        useAuthStore.getState().clear();
+      }
+    };
+    void restoreAuthSession();
   }, []);
+
   return null;
 };
