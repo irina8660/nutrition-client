@@ -13,6 +13,7 @@ import { useModalStore } from "@/store/modalStore";
 import { ModalTypes } from "@/types/modalTypes";
 import styles from "../AuthForm.module.scss";
 import { authService } from "@/services/authService";
+import { fetchUserInfo } from "@/services/userInfoService";
 
 const SIGN_UP_FIELD_NAMES = [
   "name",
@@ -50,6 +51,7 @@ const HAS_DIGIT = /\d/;
 export const SignUpForm = () => {
   const t = useTranslations("SignUp");
   const openModal = useModalStore((state) => state.openModal);
+  const closeModal = useModalStore((state) => state.closeModal);
   const [values, setValues] = useState(INITIAL_VALUES);
   const [errors, setErrors] = useState<SignUpErrors>({});
 
@@ -136,12 +138,18 @@ export const SignUpForm = () => {
     const hasErrors = Object.values(nextErrors).some(Boolean);
     if (hasErrors) return;
 
-    await authService.register({
-      name: values.name,
-      email: values.email,
-      password: values.password,
-    });
-    console.log("sign up", values);
+    try {
+      const payload = {
+        name: values.name,
+        email: values.email,
+        password: values.password,
+      };
+      await authService.register(payload);
+      await fetchUserInfo();
+      closeModal();
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   return (

@@ -7,9 +7,6 @@ import { Button } from "@/components/Button/Button";
 import { Input } from "@/components/Input/Input";
 import { ModalTypes } from "@/types/modalTypes";
 import { type FocusEvent } from "react";
-import { useAuthStore } from "@/store/authStore";
-import { apiRoutes } from "@/api/apiRoutes";
-import { instance } from "@/api/apiClient";
 import { fetchUserInfo } from "@/services/userInfoService";
 
 const LOG_IN_FIELD_NAMES = ["email", "password"] as const;
@@ -39,8 +36,6 @@ export const LogInForm = () => {
   const closeModal = useModalStore((store) => store.closeModal);
   const [values, setValues] = useState(INITIAL_VALUES);
   const [errors, setErrors] = useState<LogInErrors>({});
-  const setIsLoggedIn = useAuthStore((store) => store.setIsLoggedIn);
-  const setUserInfo = useAuthStore((store) => store.setUserInfo);
 
   const getEmailError = (value: string) => {
     const email = value.trim();
@@ -93,7 +88,6 @@ export const LogInForm = () => {
         password: values.password,
       };
       await authService.logIn(payload);
-      setIsLoggedIn(true);
       await fetchUserInfo();
       closeModal();
     } catch (error) {
