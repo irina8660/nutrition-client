@@ -1,8 +1,94 @@
+@use "../../styles/variables" as *;
+
 .headerWrapper {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   width: 100%;
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.bar {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 0;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.75rem 0;
+  background: inherit;
+}
+
+.menuToggle {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-fg);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (min-width: $tablet-s) {
+    display: none;
+  }
+}
+
+.menuToggleIcon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.desktopNav {
+  display: none;
+  flex: 1;
+  min-width: 0;
+
+  @media (min-width: $tablet-s) {
+    display: block;
+  }
+}
+
+.mobilePanel {
+  position: relative;
+  z-index: 2;
+  display: none;
+  padding: 0.25rem 0 1rem;
+  background: var(--color-bg);
+
+  @media (min-width: $tablet-s) {
+    display: none !important;
+  }
+}
+
+.mobilePanelOpen {
+  display: block;
+
+  @media (min-width: $tablet-s) {
+    display: none !important;
+  }
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  border: none;
+  background: rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+
+  @media (min-width: $tablet-s) {
+    display: none;
+  }
 }

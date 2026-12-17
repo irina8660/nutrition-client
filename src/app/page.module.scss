@@ -1,13 +1,18 @@
 @use "../styles/variables" as *;
 
 .page {
-  min-height: 100vh;
+  min-height: calc(100dvh - 4.5rem);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  padding: $space-lg;
+  padding: $space-md 0 $space-lg;
   background: var(--color-bg);
   color: var(--color-fg);
+
+  @media (min-width: $tablet-s) {
+    align-items: center;
+    padding: $space-lg 0;
+  }
 }
 
 .card {
@@ -18,14 +23,20 @@
 }
 
 .title {
-  font-size: 2rem;
+  font-size: clamp(1.5rem, 5vw, 2rem);
   font-weight: 650;
   letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 .description {
   color: var(--color-muted);
   line-height: 1.5;
+  font-size: 0.95rem;
+
+  @media (min-width: $tablet-s) {
+    font-size: 1rem;
+  }
 }
 
 .status {
@@ -58,6 +69,8 @@
   padding: $space-sm $space-md;
   font: inherit;
   cursor: pointer;
+  border-radius: 8px;
+  min-height: 2.75rem;
 }
 
 .buttonPrimary {

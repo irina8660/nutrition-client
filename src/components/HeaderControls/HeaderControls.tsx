@@ -16,7 +16,6 @@ export default function HeaderControls() {
   const isLoggedIn = useAuthStore((store) => store.isLoggedIn);
 
   const user = useAuthStore((store) => store.userInfo);
-  console.log("USER", user);
 
   const handleLogIn = () => {
     useModalStore.getState().openModal(ModalTypes.logIn);
@@ -38,12 +37,12 @@ export default function HeaderControls() {
 
   const authButtons = () => {
     return (
-      <>
+      <div className={styles.authButtons}>
         <Button primary={false} onClick={handleLogIn}>
           {t("logIn")}
         </Button>
         <Button onClick={handleSignUp}>{t("signUp")}</Button>
-      </>
+      </div>
     );
   };
 
@@ -55,10 +54,10 @@ export default function HeaderControls() {
           <span className={styles.greetingName}>{user?.name ?? user?.email}</span>
           !
         </p>
-        <Button primary={false} onClick={handleLogOut}>
+        <Button primary={false} onClick={handleLogOut} aria-label={t("logOut")}>
           <span className={styles.logOutContent}>
             <PowerIcon className={styles.logOutIcon} />
-            {t("logOut")}
+            <span className={styles.logOutLabel}>{t("logOut")}</span>
           </span>
         </Button>
       </div>

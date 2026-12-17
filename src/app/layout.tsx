@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import { AppProviders } from "@/providers/AppProviders";
@@ -10,6 +10,12 @@ import styles from "./layout.module.scss";
 export const metadata: Metadata = {
   title: "Nutrition Client",
   description: "Nutrition platform client",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default async function RootLayout({

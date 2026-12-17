@@ -7,7 +7,10 @@
     "logIn": "Log in",
     "signUp": "Sign up",
     "hello": "Hello",
-    "logOut": "Log out"
+    "logOut": "Log out",
+    "navigation": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "SignUp": {
     "title": "Sign up",
