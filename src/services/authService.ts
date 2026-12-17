@@ -23,4 +23,8 @@ export const authService = {
     console.log("LOGIN RESPONCE", responce);
     return responce.data;
   },
+  refresh: async function refresh() {
+    const responce = await instance.post(apiRoutes.refresh);
+    return responce.data;
+  },
 };

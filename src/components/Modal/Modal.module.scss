@@ -1,36 +1,48 @@
+@use "../../styles/variables" as *;
+
 .wrapper {
   position: fixed;
   inset: 0;
   z-index: 1000;
   display: flex;
-  padding: 1rem;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0;
 }
 
 .center {
   align-items: center;
-  justify-content: center;
+  padding: 1rem;
+
+  .content {
+    width: min(100%, 28rem);
+    border-radius: 16px;
+  }
 }
 
 .bottom {
-  align-items: flex-end;
-  justify-content: center;
+  justify-content: flex-end;
+  align-items: stretch;
   padding: 0;
 
   .content {
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
-    max-height: 100dvh;
+    width: 100%;
+    max-width: none;
+    max-height: min(92dvh, 100%);
+    border-radius: 16px 16px 0 0;
+    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
   }
 }
 
 .top {
-  align-items: flex-start;
-  justify-content: center;
+  justify-content: flex-start;
+  align-items: stretch;
   padding: 0;
 
   .content {
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
+    width: 100%;
+    max-width: none;
+    border-radius: 0 0 16px 16px;
     animation-name: contentAppearFromTop;
   }
 }
@@ -39,8 +51,8 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(2px);
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
   animation-name: overlayAppear;
   animation-duration: 0.5s;
   animation-timing-function: ease;
@@ -53,16 +65,34 @@
   width: 100%;
   max-width: 28rem;
   max-height: 100dvh;
-  padding: 1.5rem;
-  overflow: hidden;
-  border-radius: 2px;
+  padding: 1.25rem 1.25rem 1.5rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   background: var(--color-bg, #fff);
-  color: var(--color-text, #111);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+  color: var(--color-fg, #111);
+  box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.12);
   animation-name: contentAppear;
   animation-duration: 0.5s;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   animation-fill-mode: both;
+
+  @media (min-width: $tablet-s) {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.handle {
+  display: none;
+}
+
+.bottom .handle {
+  display: block;
+  width: 2.5rem;
+  height: 0.25rem;
+  margin: 0 auto 1rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-muted) 55%, transparent);
 }
 
 .close {
@@ -72,15 +102,17 @@
   z-index: 3;
   display: grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
+  width: 2.5rem;
+  height: 2.5rem;
   padding: 0;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   color: var(--color-muted);
   cursor: pointer;
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
 
   &:hover {
     color: var(--color-fg);
@@ -94,30 +126,8 @@
 }
 
 .closeIcon {
-  position: relative;
-  display: block;
-  width: 0.875rem;
-  height: 0.875rem;
-
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 100%;
-    height: 1.5px;
-    border-radius: 1px;
-    background: currentColor;
-  }
-
-  &::before {
-    transform: translate(-50%, -50%) rotate(45deg);
-  }
-
-  &::after {
-    transform: translate(-50%, -50%) rotate(-45deg);
-  }
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
 .default {

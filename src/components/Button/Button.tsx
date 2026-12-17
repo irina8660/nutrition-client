@@ -8,6 +8,7 @@ interface IButtonProps {
   disabled?: boolean;
   onClick?: () => void;
   type?: "button" | "submit" | "reset";
+  "aria-label"?: string;
 }
 
 export const Button: React.FC<IButtonProps> = ({
@@ -16,6 +17,7 @@ export const Button: React.FC<IButtonProps> = ({
   disabled = false,
   onClick,
   type = "button",
+  "aria-label": ariaLabel,
 }) => {
   return (
     <button
@@ -26,6 +28,7 @@ export const Button: React.FC<IButtonProps> = ({
       )}
       onClick={onClick}
       type={type}
+      aria-label={ariaLabel}
     >
       {children}
     </button>

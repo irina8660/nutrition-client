@@ -1,7 +1,8 @@
 // =============================================================================
-// НЕ-цветовые токены (отступы, шрифт)
+// НЕ-цветовые токены (отступы, шрифт, брейкпоинты)
 // Цвета темы — только через CSS variables: var(--color-bg) и т.д.
 // Шрифт можно заменить позже, когда выберешь.
+// Keep in sync with `src/constants/breakpoints.ts`.
 // =============================================================================
 
 $font-sans: "Segoe UI", system-ui, sans-serif;
@@ -9,3 +10,9 @@ $font-sans: "Segoe UI", system-ui, sans-serif;
 $space-sm: 0.75rem;
 $space-md: 1.25rem;
 $space-lg: 2rem;
+
+// Mobile-first: use as min-width in @media
+$mobile-s: 375px;
+$tablet-s: 768px;
+$tablet-l: 1024px;
+$desktop: 1440px;

@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import cn from "classnames";
 import { useModalStore } from "@/store/modalStore";
+import { CloseIcon } from "@/components/icons/CloseIcon";
 import styles from "./Modal.module.scss";
 
 interface IModalProps {
@@ -26,6 +27,19 @@ export const Modal: React.FC<IModalProps> = ({
     setMounted(true);
   }, []);
 
+  useEffect(() => {
+    if (!mounted || closing) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeModal();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mounted, closing, closeModal]);
+
   if (!mounted) return null;
 
   const root = document.getElementById("modal-root");
@@ -38,16 +52,22 @@ export const Modal: React.FC<IModalProps> = ({
         styles[position],
         closing && styles.closing,
       )}
+      role="presentation"
     >
       <div className={styles.overlay} onClick={closeModal} />
-      <div className={cn(styles.content, styles[variant])}>
+      <div
+        className={cn(styles.content, styles[variant])}
+        role="dialog"
+        aria-modal="true"
+      >
+        {position === "bottom" && <div className={styles.handle} />}
         <button
           type="button"
           className={styles.close}
           onClick={closeModal}
           aria-label="Close"
         >
-          <span className={styles.closeIcon} aria-hidden />
+          <CloseIcon className={styles.closeIcon} />
         </button>
         {children}
       </div>

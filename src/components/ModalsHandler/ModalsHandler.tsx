@@ -7,7 +7,7 @@ import { LogInModal } from "../Auth/LogInModal/LogInModal";
 import { SignUpModal } from "../Auth/SignUpModal/SignUpModal";
 
 // Must match the modal exit-animation duration in Modal.module.scss.
-const MODAL_EXIT_DURATION_MS = 100;
+const MODAL_EXIT_DURATION_MS = 500;
 
 export const ModalsHandler: React.FC = () => {
   const isOpened = useModalStore((s) => s.isModalOpen);
