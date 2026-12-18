@@ -16,10 +16,6 @@ const HEADER_MENU_ITEMS = [
     href: "/products",
   },
   {
-    key: "chat",
-    href: "/chat",
-  },
-  {
     key: "booking",
     href: "/booking",
   },

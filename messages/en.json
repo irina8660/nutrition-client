@@ -2,7 +2,6 @@
   "Header": {
     "home": "Home",
     "products": "Products",
-    "chat": "Chat",
     "booking": "Booking",
     "clientArea": "Client area",
     "logIn": "Log in",
@@ -12,19 +11,6 @@
     "navigation": "Main navigation",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
-  },
-  "Chat": {
-    "title": "Team chat",
-    "loginRequired": "Log in to join the shared chat.",
-    "logIn": "Log in",
-    "online": "{count} online",
-    "connected": "connected",
-    "connecting": "connecting…",
-    "empty": "No messages yet. Say hi!",
-    "placeholder": "Write a message…",
-    "send": "Send",
-    "connectionError": "Could not connect to chat. Try refreshing after login.",
-    "sendError": "Could not send message."
   },
   "SignUp": {
     "title": "Sign up",
