@@ -5,6 +5,7 @@ import { AppProviders } from "@/providers/AppProviders";
 import "@/styles/globals.scss";
 import Header from "@/components/Header/Header";
 import { ModalsHandler } from "@/components/ModalsHandler/ModalsHandler";
+import { Notifications } from "@/components/Notification/Notification";
 import styles from "./layout.module.scss";
 
 export const metadata: Metadata = {
@@ -29,6 +30,7 @@ export default async function RootLayout({
     <html lang={locale} data-theme="light">
       <body>
         <NextIntlClientProvider>
+          <Notifications />
           <ModalsHandler />
           <div className={styles.shell}>
             <Header />
