@@ -1,44 +1,77 @@
 "use client";
 
-import { useUiStore } from "@/store/uiStore";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
+import { useAuthStore } from "@/store/authStore";
+import { useModalStore } from "@/store/modalStore";
+import { defaultLocale, isLocale } from "@/i18n/config";
+import { ModalTypes } from "@/types/modalTypes";
+import { BulbIcon } from "@/components/icons/BulbIcon";
+import { HOME_FACTS } from "./homeFacts";
 import styles from "./page.module.scss";
 
-const SWATCHES = ["#223125", "#C06C83", "#EEEBE4", "#909483", "#4D1419"];
-
+const HERO_PRODUCE = [
+  "/tetris/fruit-orange-slice.png",
+  "/tetris/fruit-kiwi-slice.png",
+  "/tetris/fruit-lemon-slice.png",
+  "/tetris/veg-tomato-slice.png",
+  "/tetris/veg-cabbage-slice.png",
+];
 export default function HomePage() {
-  const theme = useUiStore((state) => state.theme);
-  const toggleTheme = useUiStore((state) => state.toggleTheme);
+  const t = useTranslations("Home");
+  const locale = useLocale();
+  const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
+  const openModal = useModalStore((state) => state.openModal);
+  const [fact, setFact] = useState("");
+
+  useEffect(() => {
+    const facts = HOME_FACTS[isLocale(locale) ? locale : defaultLocale];
+    setFact(facts[Math.floor(Math.random() * facts.length)] ?? "");
+  }, [locale]);
 
   return (
     <div className={styles.page}>
-      <section className={styles.card}>
-        <h1 className={styles.title}>Nutrition Client</h1>
-        <p className={styles.description}>
-          Тема сейчас: <strong>{theme}</strong>. Цвета берутся из CSS variables
-          (`--color-*`), а не захардкожены в компонентах.
-        </p>
+      {isLoggedIn === true ? null : (
+        <div className={styles.fact}>
+          <p className={styles.factLabel}>
+            <BulbIcon className={styles.factBulb} />
+            {t("funFact")}
+          </p>
+          <p className={styles.banner}>{fact}</p>
+        </div>
+      )}
 
-        <div className={styles.swatches} aria-label="Палитра бренда">
-          {SWATCHES.map((hex) => (
-            <span
-              key={hex}
-              className={styles.swatch}
-              style={{ background: hex }}
-              title={hex}
-            />
-          ))}
+      <section className={styles.hero}>
+        <div className={styles.copy}>
+          <h1 className={styles.title}>
+            {isLoggedIn === true ? t("secretTitle") : t("title")}
+          </h1>
+          <p className={styles.lead}>
+            {isLoggedIn === true ? t("secretLead") : t("lead")}
+          </p>
+          <div className={styles.actions}>
+            {isLoggedIn === true ? (
+              <Link href="/tetris" className={styles.play}>
+                {t("play")}
+              </Link>
+            ) : (
+              <button
+                type="button"
+                className={styles.play}
+                onClick={() => openModal(ModalTypes.signUp)}
+              >
+                {t("signup")}
+              </button>
+            )}
+          </div>
         </div>
 
-        <p className={styles.status}>Акцент: rose · фон/текст меняются с темой</p>
-
-        <div className={styles.actions}>
-          <button
-            type="button"
-            className={styles.buttonPrimary}
-            onClick={toggleTheme}
-          >
-            Переключить на {theme === "light" ? "тёмную" : "светлую"}
-          </button>
+        <div className={styles.visual} aria-hidden="true">
+          {HERO_PRODUCE.map((src) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={src} src={src} alt="" />
+          ))}
         </div>
       </section>
     </div>

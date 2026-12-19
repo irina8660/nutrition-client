@@ -14,6 +14,7 @@ import { ModalTypes } from "@/types/modalTypes";
 import styles from "../AuthForm.module.scss";
 import { authService } from "@/services/authService";
 import { fetchUserInfo } from "@/services/userInfoService";
+import { showAuthErrorToast } from "@/lib/showAuthErrorToast";
 
 const SIGN_UP_FIELD_NAMES = [
   "name",
@@ -48,12 +49,22 @@ const HAS_LOWERCASE = /[a-z]/;
 const HAS_UPPERCASE = /[A-Z]/;
 const HAS_DIGIT = /\d/;
 
-export const SignUpForm = () => {
+type SignUpFormProps = {
+  showFooter?: boolean;
+  onSwitch?: () => void;
+};
+
+export const SignUpForm = ({
+  showFooter = true,
+  onSwitch,
+}: SignUpFormProps) => {
   const t = useTranslations("SignUp");
+  const tAuth = useTranslations("AuthErrors");
   const openModal = useModalStore((state) => state.openModal);
   const closeModal = useModalStore((state) => state.closeModal);
   const [values, setValues] = useState(INITIAL_VALUES);
   const [errors, setErrors] = useState<SignUpErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const getNameError = (value: string) => {
     const name = value.trim();
@@ -91,6 +102,12 @@ export const SignUpForm = () => {
     if (confirmPassword !== password) return t("errors.passwordMismatch");
     return undefined;
   };
+
+  const isFormValid =
+    !getNameError(values.name) &&
+    !getEmailError(values.email) &&
+    !getPasswordError(values.password) &&
+    !getConfirmPasswordError(values.password, values.confirmPassword);
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
@@ -136,8 +153,9 @@ export const SignUpForm = () => {
     setErrors(nextErrors);
 
     const hasErrors = Object.values(nextErrors).some(Boolean);
-    if (hasErrors) return;
+    if (hasErrors || isSubmitting) return;
 
+    setIsSubmitting(true);
     try {
       const payload = {
         name: values.name,
@@ -148,14 +166,14 @@ export const SignUpForm = () => {
       await fetchUserInfo();
       closeModal();
     } catch (error) {
-      console.log(error);
+      showAuthErrorToast(error, tAuth, t("errors.submitFailed"));
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   return (
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
-      <h2 className={styles.title}>{t("title")}</h2>
-
       {SIGN_UP_FIELD_NAMES.map((name) => (
         <Input
           key={name}
@@ -168,23 +186,34 @@ export const SignUpForm = () => {
           onChange={handleChange}
           onBlur={name === "name" || name === "email" ? handleBlur : undefined}
           error={errors[name]}
+          disabled={isSubmitting}
         />
       ))}
 
-      <Button primary type="submit">
+      <Button
+        primary
+        type="submit"
+        disabled={!isFormValid}
+        loading={isSubmitting}
+      >
         {t("submit")}
       </Button>
 
-      <p className={styles.footer}>
-        {t("haveAccount")}{" "}
-        <button
-          type="button"
-          className={styles.link}
-          onClick={() => openModal(ModalTypes.logIn)}
-        >
-          {t("goToLogIn")}
-        </button>
-      </p>
+      {showFooter ? (
+        <p className={styles.footer}>
+          {t("haveAccount")}{" "}
+          <button
+            type="button"
+            className={styles.link}
+            onClick={() => {
+              if (onSwitch) onSwitch();
+              else openModal(ModalTypes.logIn);
+            }}
+          >
+            {t("goToLogIn")}
+          </button>
+        </p>
+      ) : null}
     </form>
   );
 };

@@ -1,0 +1,13 @@
+@use "../../styles/variables" as *;
+
+.page {
+  position: relative;
+  z-index: 1;
+
+  @media (max-width: #{$tablet-s - 1px}) {
+    display: flex;
+    flex-direction: column;
+    height: calc(100dvh - 3.5625rem);
+    min-height: 0;
+  }
+}

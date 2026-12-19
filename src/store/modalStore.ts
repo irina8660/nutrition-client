@@ -1,6 +1,8 @@
 import { ModalTypes } from "@/types/modalTypes";
 import { create } from "zustand";
 
+const BODY_SCROLL_LOCK_CLASS = "modal-open";
+
 type ModalStore = {
   isModalOpen: boolean;
   modalType: ModalTypes | null;
@@ -12,18 +14,14 @@ export const useModalStore = create<ModalStore>((set) => ({
   isModalOpen: false,
   modalType: null,
   openModal: (type) => {
-    // document.body.classList.add("hidden");
-    // document.getElementById("next-app")?.classList.add("hidden");
-    // document.getElementById("app-layout")?.classList.add("hidden");
+    document.body.classList.add(BODY_SCROLL_LOCK_CLASS);
     set({
       isModalOpen: true,
       modalType: type,
     });
   },
   closeModal: () => {
-    // document.body.classList.remove("hidden");
-    // document.getElementById("next-app")?.classList.remove("hidden");
-    // document.getElementById("app-layout")?.classList.remove("hidden");
+    document.body.classList.remove(BODY_SCROLL_LOCK_CLASS);
     set(() => ({
       isModalOpen: false,
       modalType: null,

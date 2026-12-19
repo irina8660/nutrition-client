@@ -1,13 +1,27 @@
 {
+  "Home": {
+    "funFact": "Fun fact",
+    "title": "Sign up and you will see a secret",
+    "lead": "Something interesting opens after registration.",
+    "secretTitle": "The secret is open",
+    "secretLead": "You can find out what it is.",
+    "play": "Discover the secret",
+    "signup": "Sign up"
+  },
   "Header": {
+    "brand": "Nutrition",
     "home": "Home",
     "products": "Products",
     "booking": "Booking",
     "clientArea": "Client area",
+    "tetris": "Tetris",
     "logIn": "Log in",
     "signUp": "Sign up",
     "hello": "Hello",
-    "logOut": "Log out"
+    "logOut": "Log out",
+    "navigation": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "SignUp": {
     "title": "Sign up",
@@ -29,7 +43,8 @@
       "email": "Invalid email",
       "passwordMin": "At least 8 characters",
       "passwordStrength": "Need uppercase, lowercase and a digit",
-      "passwordMismatch": "Passwords do not match"
+      "passwordMismatch": "Passwords do not match",
+      "submitFailed": "Registration failed. Please try again"
     }
   },
   "LogIn": {
@@ -45,7 +60,24 @@
       "required": "This field is required",
       "email": "Invalid email",
       "passwordMin": "At least 8 characters",
-      "passwordStrength": "Need uppercase, lowercase and a digit"
+      "passwordStrength": "Need uppercase, lowercase and a digit",
+      "submitFailed": "Could not log in. Please try again"
     }
+  },
+  "AuthPanel": {
+    "loginTitle": "Welcome back!",
+    "loginText": "Log in to continue using the platform",
+    "loginCta": "Log in",
+    "signUpTitle": "Hello!",
+    "signUpText": "Create an account and start using the service",
+    "signUpCta": "Sign up"
+  },
+  "AuthErrors": {
+    "EmailTaken": "This email is already used",
+    "InvalidCredentials": "Invalid email or password",
+    "NotAuthenticated": "Please log in",
+    "InvalidToken": "Session expired. Please log in again",
+    "UserNotFound": "User not found",
+    "generic": "Something went wrong. Please try again"
   }
 }

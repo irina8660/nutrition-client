@@ -1,0 +1,65 @@
+@use "../../../styles/variables" as *;
+
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 100%;
+  min-height: 2.5rem;
+}
+
+.title {
+  margin: 0;
+  width: 100%;
+  padding-inline: 2.25rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  color: var(--color-fg);
+  text-align: center;
+  text-transform: uppercase;
+
+  @media (min-width: $tablet-s) {
+    font-size: 1.75rem;
+  }
+}
+
+.close {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-right: -0.35rem;
+  padding: 0;
+  transform: translateY(-50%);
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+
+  &:hover {
+    color: var(--color-fg);
+    background: color-mix(in srgb, var(--color-fg) 6%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.closeIcon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
