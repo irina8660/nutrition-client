@@ -7,7 +7,6 @@
   justify-content: flex-end;
   gap: 0.5rem;
   flex-shrink: 0;
-  margin-left: auto;
 
   @media (min-width: $tablet-s) {
     gap: 0.75rem;
@@ -42,6 +41,18 @@
   font-weight: 650;
 }
 
+.logOutBtn {
+  background: #d4e6c3;
+  border-color: color-mix(in srgb, #223125 18%, transparent);
+  color: #223125;
+
+  &:hover:not(:disabled) {
+    background: #c5dbb0;
+    border-color: color-mix(in srgb, #223125 28%, transparent);
+    color: #223125;
+  }
+}
+
 .logOutContent {
   display: inline-flex;
   align-items: center;
@@ -68,5 +79,38 @@
 
   @media (min-width: $tablet-s) {
     gap: 0.6rem;
+  }
+}
+
+.divider {
+  align-self: stretch;
+  width: 1px;
+  min-height: 1em;
+  background-color: var(--color-border);
+  opacity: 0.7;
+}
+
+.authButtons .logInBtn,
+.authButtons .signInBtn {
+  min-height: auto;
+  padding: 0.25rem 0.15rem;
+  background: transparent;
+  border-color: transparent;
+  border-radius: 0;
+  color: var(--color-fg);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  box-shadow: none;
+
+  &:hover:not(:disabled) {
+    background: transparent;
+    border-color: transparent;
+    color: var(--color-accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 }
