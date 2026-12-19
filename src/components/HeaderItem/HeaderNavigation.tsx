@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import cn from "classnames";
+import { useAuthStore } from "@/store/authStore";
 import s from "./HeaderNavigation.module.scss";
 
 const HEADER_MENU_ITEMS = [
@@ -22,6 +23,10 @@ const HEADER_MENU_ITEMS = [
   {
     key: "clientArea",
     href: "/client-area",
+  },
+  {
+    key: "tetris",
+    href: "/tetris",
   },
 ] as const;
 
@@ -44,13 +49,17 @@ export default function HeaderNavigation({
 }: HeaderNavigationProps) {
   const pathname = usePathname();
   const t = useTranslations("Header");
+  const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
+  const items = HEADER_MENU_ITEMS.filter(
+    (item) => item.key !== "tetris" || isLoggedIn === true,
+  );
 
   return (
     <nav
       className={cn(s.nawWrapper, variant === "mobile" && s.mobile)}
       aria-label={t("navigation")}
     >
-      {HEADER_MENU_ITEMS.map((item) => {
+      {items.map((item) => {
         const isActive = isActivePath(pathname, item.href);
 
         return (

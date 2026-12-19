@@ -1,81 +1,258 @@
 @use "../styles/variables" as *;
 
 .page {
-  min-height: calc(100dvh - 4.5rem);
+  position: relative;
   display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: $space-md 0 $space-lg;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: calc(100dvh - 7rem);
+  padding: 1.5rem 0 2rem;
+  overflow: hidden;
+}
+
+.fact {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 52rem);
+  margin-top: 0.55rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.factLabel {
+  position: absolute;
+  top: 0;
+  left: 0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0 0.35rem;
   background: var(--color-bg);
+  color: #223125;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: translateY(-50%);
+}
+
+.factBulb {
+  width: 1.15rem;
+  height: 1.15rem;
+  color: #f08a2a;
+}
+
+:global([data-theme="dark"]) .factLabel {
   color: var(--color-fg);
+}
+
+.banner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0;
+  padding: 1rem 0.9rem 0.75rem;
+  color: var(--color-fg);
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: center;
+  min-height: 2.6rem;
+}
+
+.hero {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: min(100%, 56rem);
+  padding: 1.25rem 0 0.5rem;
+  flex: 1;
+  text-align: center;
 
   @media (min-width: $tablet-s) {
-    align-items: center;
-    padding: $space-lg 0;
+    justify-content: center;
+    gap: 2rem;
+    min-height: 0;
+    padding-top: 0;
   }
 }
 
-.card {
-  width: min(100%, 36rem);
+.copy {
   display: flex;
   flex-direction: column;
-  gap: $space-md;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
 }
 
 .title {
-  font-size: clamp(1.5rem, 5vw, 2rem);
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  margin: 0;
+  max-width: 16ch;
+  font-size: 2rem;
+  font-weight: 700;
   line-height: 1.15;
-}
-
-.description {
-  color: var(--color-muted);
-  line-height: 1.5;
-  font-size: 0.95rem;
+  color: var(--color-fg);
+  text-align: center;
 
   @media (min-width: $tablet-s) {
-    font-size: 1rem;
+    font-size: 2.6rem;
   }
 }
 
-.status {
-  color: var(--color-accent);
-  font-size: 0.95rem;
-}
-
-.swatches {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $space-sm;
-}
-
-.swatch {
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 1px solid var(--color-border);
+.lead {
+  margin: 0;
+  max-width: 28rem;
+  color: var(--color-muted);
+  line-height: 1.5;
+  text-align: center;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: $space-sm;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 0.35rem;
 }
 
-.button {
-  border: 1px solid var(--color-accent);
-  background: transparent;
-  color: var(--color-accent);
-  padding: $space-sm $space-md;
-  font: inherit;
-  cursor: pointer;
+.play,
+.signup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.55rem 1rem;
   border-radius: 8px;
-  min-height: 2.75rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-.buttonPrimary {
-  composes: button;
+.play {
+  border: 1px solid var(--color-accent);
   background: var(--color-accent);
   color: var(--color-bg);
-  border-color: var(--color-accent);
+
+  &:hover {
+    background: var(--color-accent-deep);
+    border-color: var(--color-accent-deep);
+  }
+}
+
+.signup {
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-fg);
+}
+
+.visual {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  min-height: 0;
+
+  img {
+    object-fit: contain;
+    max-width: none;
+    width: 4.4rem;
+    transform-origin: center;
+    animation: produceSway 5.2s ease-in-out infinite alternate;
+  }
+
+  img:nth-child(1) {
+    width: 5.2rem;
+    --rot: -10deg;
+    --dx: 5px;
+    --dy: -4px;
+    --twist: 7deg;
+    animation-duration: 6.1s;
+    animation-delay: -1.4s;
+  }
+
+  img:nth-child(2) {
+    --rot: 12deg;
+    --dx: -4px;
+    --dy: 5px;
+    --twist: -8deg;
+    animation-duration: 4.7s;
+    animation-delay: -0.6s;
+  }
+
+  img:nth-child(3) {
+    width: 4.8rem;
+    --rot: -6deg;
+    --dx: 3px;
+    --dy: 4px;
+    --twist: 9deg;
+    animation-duration: 5.8s;
+    animation-delay: -2.2s;
+  }
+
+  img:nth-child(4) {
+    --rot: 4deg;
+    --dx: -5px;
+    --dy: -3px;
+    --twist: -6deg;
+    animation-duration: 6.6s;
+    animation-delay: -0.3s;
+  }
+
+  img:nth-child(5) {
+    display: none;
+    --rot: -14deg;
+    --dx: 4px;
+    --dy: -5px;
+    --twist: 5deg;
+    animation-duration: 7.1s;
+    animation-delay: -3s;
+  }
+
+  @media (min-width: $tablet-s) {
+    gap: 0.6rem 0.9rem;
+
+    img {
+      width: 5.6rem;
+    }
+
+    img:nth-child(1) {
+      width: 6.8rem;
+    }
+
+    img:nth-child(3) {
+      width: 6.2rem;
+    }
+
+    img:nth-child(5) {
+      display: block;
+    }
+  }
+}
+
+@keyframes produceSway {
+  from {
+    transform: translate(0, 0) rotate(var(--rot, 0deg));
+  }
+
+  to {
+    transform: translate(var(--dx, 4px), var(--dy, -4px))
+      rotate(calc(var(--rot, 0deg) + var(--twist, 6deg)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visual img {
+    animation: none;
+  }
+
+  .visual img {
+    transform: rotate(var(--rot, 0deg));
+  }
 }

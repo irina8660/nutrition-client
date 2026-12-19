@@ -1,22 +1,37 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import cn from "classnames";
 import HeaderNavigation from "../HeaderItem/HeaderNavigation";
 import HeaderControls from "../HeaderControls/HeaderControls";
+import { ThemeSwitcher } from "../ThemeSwitcher/ThemeSwitcher";
 import { MenuIcon } from "@/components/icons/MenuIcon";
 import { CloseIcon } from "@/components/icons/CloseIcon";
 import { useUiStore } from "@/store/uiStore";
+import { useAuthStore } from "@/store/authStore";
 import { useIsBelow } from "@/hooks/useMediaQuery";
 import s from "./Header.module.scss";
 
 export default function Header() {
   const t = useTranslations("Header");
   const isMobile = useIsBelow("tabletS");
+  const pathname = usePathname();
+  const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
+  const isGamePage = pathname === "/tetris";
+  const showMobileLogOut = isMobile && isLoggedIn === true && !isGamePage;
+  const hideMobileMainBar = isMobile && isLoggedIn === true;
   const isSidebarOpen = useUiStore((state) => state.isSidebarOpen);
   const setSidebarOpen = useUiStore((state) => state.setSidebarOpen);
   const toggleSidebar = useUiStore((state) => state.toggleSidebar);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!isMobile) {
@@ -42,9 +57,43 @@ export default function Header() {
     };
   }, [isSidebarOpen, setSidebarOpen]);
 
+  const closeMenu = () => setSidebarOpen(false);
+
+  const menuModal =
+    mounted && isMobile && isSidebarOpen
+      ? createPortal(
+          <div className={s.menuModal} role="presentation">
+            <button
+              type="button"
+              className={s.menuOverlay}
+              aria-label={t("closeMenu")}
+              onClick={closeMenu}
+            />
+            <div
+              className={s.menuPanel}
+              id="mobile-nav"
+              role="dialog"
+              aria-modal="true"
+              aria-label={t("navigation")}
+            >
+              <button
+                type="button"
+                className={s.menuClose}
+                onClick={closeMenu}
+                aria-label={t("closeMenu")}
+              >
+                <CloseIcon className={s.menuCloseIcon} />
+              </button>
+              <HeaderNavigation variant="mobile" onNavigate={closeMenu} />
+            </div>
+          </div>,
+          document.getElementById("modal-root") ?? document.body,
+        )
+      : null;
+
   return (
     <header className={s.headerWrapper}>
-      <div className={s.bar}>
+      <div className={s.topBar}>
         <button
           type="button"
           className={s.menuToggle}
@@ -53,39 +102,40 @@ export default function Header() {
           aria-controls="mobile-nav"
           aria-label={isSidebarOpen ? t("closeMenu") : t("openMenu")}
         >
-          {isSidebarOpen ? (
-            <CloseIcon className={s.menuToggleIcon} />
-          ) : (
-            <MenuIcon className={s.menuToggleIcon} />
-          )}
+          <MenuIcon className={s.menuToggleIcon} />
         </button>
+
+        <Link
+          href="/"
+          className={cn(s.logo, s.logoMobile)}
+          onClick={closeMenu}
+        >
+          {t("brand")}
+        </Link>
 
         <div className={s.desktopNav}>
           <HeaderNavigation />
         </div>
 
-        <HeaderControls />
+        <div className={s.topBarEnd}>
+          <ThemeSwitcher />
+          {showMobileLogOut ? <HeaderControls /> : null}
+        </div>
       </div>
 
-      <div
-        className={cn(s.mobilePanel, isSidebarOpen && s.mobilePanelOpen)}
-        id="mobile-nav"
-        hidden={!isSidebarOpen}
-      >
-        <HeaderNavigation
-          variant="mobile"
-          onNavigate={() => setSidebarOpen(false)}
-        />
-      </div>
-
-      {isSidebarOpen && (
-        <button
-          type="button"
-          className={s.backdrop}
-          aria-label={t("closeMenu")}
-          onClick={() => setSidebarOpen(false)}
-        />
+      {hideMobileMainBar ? null : (
+        <div className={s.mainBar}>
+          <div className={s.mainBarSide} aria-hidden />
+          <Link href="/" className={cn(s.logo, s.logoDesktop)}>
+            {t("brand")}
+          </Link>
+          <div className={s.mainBarSide}>
+            <HeaderControls />
+          </div>
+        </div>
       )}
+
+      {menuModal}
     </header>
   );
 }

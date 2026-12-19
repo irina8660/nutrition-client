@@ -1,0 +1,422 @@
+@use "../../styles/variables" as *;
+
+.stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0 1.25rem;
+
+  @media (min-width: $tablet-s) {
+    gap: 1rem;
+    padding: 1.25rem 0 2rem;
+  }
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+
+  @media (min-width: $tablet-s) {
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: min(100%, 20rem);
+
+  @media (min-width: $tablet-s) {
+    gap: 0.85rem;
+    width: min(100%, 16rem);
+  }
+}
+
+.title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--color-fg);
+
+  @media (min-width: $tablet-s) {
+    font-size: 1.75rem;
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+
+  div {
+    padding: 0.35rem 0.4rem;
+    text-align: center;
+  }
+
+  div + div {
+    border-left: 1px solid
+      color-mix(in srgb, var(--color-border) 55%, transparent);
+  }
+
+  dt {
+    color: var(--color-muted);
+    font-size: 0.65rem;
+    line-height: 1.2;
+  }
+
+  dd {
+    margin: 0.1rem 0 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-fg);
+  }
+}
+
+.next {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+  }
+
+  @media (min-width: $tablet-s) {
+    display: block;
+
+    p {
+      margin: 0 0 0.4rem;
+    }
+  }
+}
+
+.preview {
+  display: grid;
+  grid-template-columns: repeat(4, 1.7rem);
+  grid-template-rows: repeat(4, 1.7rem);
+  width: max-content;
+  padding: 0.35rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-bg);
+
+  :global([data-theme="dark"]) & {
+    background: var(--color-fg);
+  }
+}
+
+.previewCell {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 3px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.mobilePause {
+  display: none;
+}
+
+.nextOverlay {
+  display: none;
+}
+
+.help {
+  display: none;
+  color: var(--color-muted);
+
+  @media (min-width: $tablet-s) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(3, 2rem);
+  gap: 0.3rem;
+  width: max-content;
+}
+
+.extraKeys {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.key {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-fg);
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+.keyUp {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.keyLeft {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.keyDown {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.keyRight {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.keyWide {
+  width: 4.3rem;
+}
+
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(20, 1fr);
+  width: min(100%, 12.5rem);
+  aspect-ratio: 10 / 20;
+
+  @media (min-width: $tablet-s) {
+    width: min(100%, 20rem);
+  }
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--color-bg);
+
+  :global([data-theme="dark"]) & {
+    background: var(--color-fg);
+  }
+  outline: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--color-border) 8%, transparent);
+}
+
+.tile,
+.ghost {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.ghost {
+  opacity: 0.14;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 1rem;
+  background: color-mix(in srgb, var(--color-bg) 72%, transparent);
+  text-align: center;
+
+  p {
+    margin: 0;
+    max-width: 14rem;
+    color: var(--color-fg);
+    font-weight: 600;
+  }
+
+  button {
+    min-height: 2.4rem;
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--color-accent);
+    border-radius: 8px;
+    background: var(--color-accent);
+    color: var(--color-bg);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+}
+
+.pad {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 100%;
+  padding: 0 0.1rem max(0.2rem, env(safe-area-inset-bottom, 0px));
+  touch-action: none;
+  user-select: none;
+
+  @media (min-width: $tablet-s) {
+    display: none;
+  }
+
+  button {
+    width: 3.15rem;
+    height: 3.15rem;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-fg);
+    font: inherit;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    touch-action: none;
+
+    svg {
+      width: 1.3rem;
+      height: 1.3rem;
+    }
+  }
+}
+
+.padLeft,
+.padRight {
+  display: flex;
+  gap: 0.4rem;
+}
+
+@media (max-width: #{$tablet-s - 1px}) {
+  .stage {
+    position: relative;
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    padding: 0.15rem 0 0;
+    gap: 0.4rem;
+    overflow: hidden;
+  }
+
+  .layout {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    justify-items: center;
+    gap: 0.3rem;
+  }
+
+  .side {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+  }
+
+  .title {
+    display: none;
+  }
+
+  .stats {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .next {
+    display: none;
+  }
+
+  .nextOverlay {
+    display: block;
+    position: absolute;
+    top: 0.28rem;
+    left: 0.28rem;
+    z-index: 1;
+    opacity: 0.2;
+    pointer-events: none;
+
+    .preview {
+      grid-template-columns: repeat(4, 0.85rem);
+      grid-template-rows: repeat(4, 0.85rem);
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+  }
+
+  .mobilePause {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-fg);
+    cursor: pointer;
+
+    svg {
+      width: 1.1rem;
+      height: 1.1rem;
+    }
+  }
+
+  .board {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .pad {
+    flex-shrink: 0;
+    width: 100%;
+    padding: 0 0.15rem max(0.2rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  .pad button {
+    width: 3.35rem;
+    height: 3.35rem;
+  }
+}

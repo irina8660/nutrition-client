@@ -2,21 +2,8 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.05rem;
   width: 100%;
   padding-bottom: 14px;
-}
-
-.label {
-  margin-bottom: 0.05rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--color-fg);
-}
-
-.required {
-  margin-left: 0.15rem;
-  color: var(--color-accent);
 }
 
 .control {
@@ -24,35 +11,91 @@
   width: 100%;
 }
 
+.icon {
+  position: absolute;
+  top: 50%;
+  left: 0.8rem;
+  display: block;
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--color-muted);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
 .input {
+  --input-fill: color-mix(in srgb, var(--color-surface) 88%, #fff);
+  --input-fill-focus: var(--color-surface);
   width: 100%;
   min-height: 2.75rem;
-  padding: 0.7rem 0.85rem;
-  border: 1px solid var(--color-border);
+  padding: 0.65rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--color-border) 65%, transparent);
   border-radius: 8px;
-  background: var(--color-surface);
+  background: var(--input-fill);
   color: var(--color-fg);
   font: inherit;
   font-size: 1rem;
   outline: none;
   transition:
     border-color 0.15s ease,
+    background-color 0.15s ease,
     box-shadow 0.15s ease;
 
   &::placeholder {
     color: var(--color-muted);
   }
 
+  &:hover:not(:disabled):not(:focus) {
+    border-color: color-mix(in srgb, var(--color-border) 85%, transparent);
+  }
+
   &:focus {
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 3px
-      color-mix(in srgb, var(--color-accent) 25%, transparent);
+    border-color: color-mix(in srgb, var(--color-accent) 70%, transparent);
+    background: var(--input-fill-focus);
+    box-shadow: 0 0 0 1px
+      color-mix(in srgb, var(--color-accent) 30%, transparent);
   }
 
   &:disabled {
     opacity: 0.6;
     cursor: not-allowed;
   }
+
+  &:-webkit-autofill,
+  &:-webkit-autofill:hover,
+  &:-webkit-autofill:active {
+    -webkit-text-fill-color: var(--color-fg);
+    caret-color: var(--color-fg);
+    box-shadow: 0 0 0 1000px var(--input-fill) inset;
+    transition: background-color 99999s ease-in-out 0s;
+  }
+
+  &:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--color-fg);
+    caret-color: var(--color-fg);
+    box-shadow:
+      0 0 0 1000px var(--input-fill-focus) inset,
+      0 0 0 1px color-mix(in srgb, var(--color-accent) 30%, transparent);
+    transition: background-color 99999s ease-in-out 0s;
+  }
+}
+
+:global([data-theme="dark"]) .input {
+  --input-fill: color-mix(in srgb, var(--color-fg) 7%, var(--color-surface));
+  --input-fill-focus: color-mix(
+    in srgb,
+    var(--color-fg) 10%,
+    var(--color-surface)
+  );
+  background: var(--input-fill);
+
+  &:focus {
+    background: var(--input-fill-focus);
+  }
+}
+
+.inputWithIcon {
+  padding-left: 2.45rem;
 }
 
 .inputWithToggle {
@@ -92,12 +135,22 @@
 }
 
 .hasError {
+  .icon {
+    color: var(--color-accent-deep);
+  }
+
   .input {
-    border-color: var(--color-accent-deep);
+    border-color: color-mix(in srgb, var(--color-accent-deep) 70%, transparent);
 
     &:focus {
-      box-shadow: 0 0 0 3px
-        color-mix(in srgb, var(--color-accent-deep) 25%, transparent);
+      box-shadow: 0 0 0 1px
+        color-mix(in srgb, var(--color-accent-deep) 30%, transparent);
+    }
+
+    &:-webkit-autofill:focus {
+      box-shadow:
+        0 0 0 1000px var(--input-fill-focus) inset,
+        0 0 0 1px color-mix(in srgb, var(--color-accent-deep) 30%, transparent);
     }
   }
 }

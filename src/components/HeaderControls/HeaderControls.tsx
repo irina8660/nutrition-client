@@ -1,9 +1,9 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useModalStore } from "@/store/modalStore";
 import { Button } from "../Button/Button";
-import { ThemeSwitcher } from "../ThemeSwitcher/ThemeSwitcher";
 import { ModalTypes } from "@/types/modalTypes";
 import styles from "./HeaderControls.module.scss";
 import { useAuthStore } from "@/store/authStore";
@@ -13,7 +13,9 @@ import { PowerIcon } from "@/components/icons/PowerIcon";
 
 export default function HeaderControls() {
   const t = useTranslations("Header");
+  const pathname = usePathname();
   const isLoggedIn = useAuthStore((store) => store.isLoggedIn);
+  const isGamePage = pathname === "/tetris";
 
   const user = useAuthStore((store) => store.userInfo);
 
@@ -38,10 +40,17 @@ export default function HeaderControls() {
   const authButtons = () => {
     return (
       <div className={styles.authButtons}>
-        <Button primary={false} onClick={handleLogIn}>
+        <Button
+          primary={false}
+          onClick={handleLogIn}
+          className={styles.logInBtn}
+        >
           {t("logIn")}
         </Button>
-        <Button onClick={handleSignUp}>{t("signUp")}</Button>
+        <div className={styles.divider} />
+        <Button onClick={handleSignUp} className={styles.signInBtn}>
+          {t("signUp")}
+        </Button>
       </div>
     );
   };
@@ -51,10 +60,17 @@ export default function HeaderControls() {
       <div className={styles.userControls}>
         <p className={styles.greeting}>
           {t("hello")},{" "}
-          <span className={styles.greetingName}>{user?.name ?? user?.email}</span>
+          <span className={styles.greetingName}>
+            {user?.name ?? user?.email}
+          </span>
           !
         </p>
-        <Button primary={false} onClick={handleLogOut} aria-label={t("logOut")}>
+        <Button
+          primary={false}
+          onClick={handleLogOut}
+          aria-label={t("logOut")}
+          className={styles.logOutBtn}
+        >
           <span className={styles.logOutContent}>
             <PowerIcon className={styles.logOutIcon} />
             <span className={styles.logOutLabel}>{t("logOut")}</span>
@@ -64,9 +80,10 @@ export default function HeaderControls() {
     );
   };
 
+  if (isLoggedIn && isGamePage) return null;
+
   return (
     <div className={styles.wrapper}>
-      <ThemeSwitcher />
       {isLoggedIn ? userControls() : authButtons()}
     </div>
   );
