@@ -17,11 +17,11 @@
 }
 
 [data-theme="dark"] {
-  --color-bg: #{$palette-forest};
+  --color-bg: #{$palette-forest-deep};
   --color-fg: #{$palette-cream};
-  --color-muted: #{$palette-sage};
+  --color-muted: #{$palette-sage-soft};
   --color-accent: #{$palette-rose};
-  --color-accent-deep: #{$palette-wine};
-  --color-surface: #{$palette-wine};
-  --color-border: #{$palette-sage};
+  --color-accent-deep: #{$palette-rose-soft};
+  --color-surface: #{$palette-forest-elevated};
+  --color-border: #{$palette-border-dark};
 }
