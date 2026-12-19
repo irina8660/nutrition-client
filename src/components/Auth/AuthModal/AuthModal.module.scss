@@ -1,0 +1,211 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/palette" as *;
+
+$auth-min-height: 30rem;
+$auth-duration: 0.6s;
+
+.container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: calc(#{$auth-min-height} - 3rem);
+  overflow: hidden;
+}
+
+.close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: color-mix(in srgb, #{$palette-cream} 82%, transparent);
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+
+  &:hover {
+    color: $palette-cream;
+    background: color-mix(in srgb, #{$palette-cream} 12%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $palette-cream;
+    outline-offset: 2px;
+  }
+}
+
+.closeIcon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.form {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 50%;
+  height: 100%;
+  padding: 1.5rem;
+  overflow-y: auto;
+  transition:
+    transform $auth-duration ease-in-out,
+    opacity 0.45s ease;
+}
+
+.formBody {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  width: 100%;
+  min-height: 0;
+}
+
+.signIn {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.signUp {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(0);
+}
+
+.overlayWrap {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 10;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  transition: transform $auth-duration ease-in-out;
+}
+
+.overlay {
+  position: relative;
+  left: -100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 200%;
+  height: 100%;
+  color: $palette-cream;
+  /* later: url("/assets/auth/overlay.jpg") */
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, #{$palette-forest} 92%, transparent),
+    color-mix(in srgb, #{$palette-wine} 82%, transparent)
+  );
+  background-size: cover;
+  background-position: center;
+  transform: translateX(0);
+  transition: transform $auth-duration ease-in-out;
+}
+
+.overlayPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2rem;
+  text-align: center;
+  transition: transform $auth-duration ease-in-out;
+}
+
+.overlayLeft {
+  transform: translateX(-20%);
+}
+
+.overlayRight {
+  transform: translateX(0);
+}
+
+.overlayTitle {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: inherit;
+}
+
+.overlayText {
+  margin: 0;
+  max-width: 16rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: color-mix(in srgb, #{$palette-cream} 88%, transparent);
+}
+
+.overlayButton {
+  margin-top: 0.35rem;
+  min-height: 2.4rem;
+  padding: 0.55rem 1.35rem;
+  border-color: color-mix(in srgb, #{$palette-cream} 70%, transparent);
+  background: transparent;
+  color: $palette-cream;
+
+  &:hover:not(:disabled) {
+    border-color: $palette-cream;
+    background: color-mix(in srgb, #{$palette-cream} 12%, transparent);
+    color: $palette-cream;
+  }
+}
+
+/* signup mode: forms + overlay slide */
+.rightActive {
+  .signIn {
+    transform: translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .signUp {
+    z-index: 5;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(100%);
+  }
+
+  .overlayWrap {
+    transform: translateX(-100%);
+  }
+
+  .overlay {
+    transform: translateX(50%);
+  }
+
+  .overlayLeft {
+    transform: translateX(0);
+  }
+
+  .overlayRight {
+    transform: translateX(20%);
+  }
+
+  .close {
+    color: var(--color-muted);
+
+    &:hover {
+      color: var(--color-fg);
+      background: color-mix(in srgb, var(--color-fg) 6%, transparent);
+    }
+
+    &:focus-visible {
+      outline-color: var(--color-accent);
+    }
+  }
+}

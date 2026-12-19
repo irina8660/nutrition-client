@@ -4,6 +4,9 @@ import { useState, type ChangeEvent, type FocusEvent } from "react";
 import cn from "classnames";
 import { EyeIcon } from "@/components/icons/EyeIcon";
 import { EyeOffIcon } from "@/components/icons/EyeOffIcon";
+import { LockIcon } from "@/components/icons/LockIcon";
+import { MailIcon } from "@/components/icons/MailIcon";
+import { UserIcon } from "@/components/icons/UserIcon";
 import styles from "./Input.module.scss";
 
 type InputType = "text" | "email" | "password";
@@ -21,6 +24,13 @@ interface IInputProps {
   disabled?: boolean;
 }
 
+const getFieldIcon = (name: string, type: InputType) => {
+  if (type === "email" || name === "email") return MailIcon;
+  if (type === "password") return LockIcon;
+  if (name === "name") return UserIcon;
+  return null;
+};
+
 export const Input: React.FC<IInputProps> = ({
   name,
   label,
@@ -36,20 +46,22 @@ export const Input: React.FC<IInputProps> = ({
   const inputId = `input-${name}`;
   const isPassword = type === "password";
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const FieldIcon = getFieldIcon(name, type);
 
   const inputType = isPassword && isPasswordVisible ? "text" : type;
 
   return (
     <div className={cn(styles.field, error && styles.hasError)}>
-      <label className={styles.label} htmlFor={inputId}>
-        {label}
-        {required && <span className={styles.required}>*</span>}
-      </label>
-
       <div className={styles.control}>
+        {FieldIcon ? <FieldIcon className={styles.icon} /> : null}
+
         <input
           id={inputId}
-          className={cn(styles.input, isPassword && styles.inputWithToggle)}
+          className={cn(
+            styles.input,
+            FieldIcon && styles.inputWithIcon,
+            isPassword && styles.inputWithToggle,
+          )}
           name={name}
           type={inputType}
           placeholder={placeholder}
@@ -58,6 +70,8 @@ export const Input: React.FC<IInputProps> = ({
           onBlur={onBlur}
           required={required}
           disabled={disabled}
+          aria-label={label}
+          aria-required={required}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${inputId}-error` : undefined}
         />
