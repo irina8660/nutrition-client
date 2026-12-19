@@ -23,7 +23,10 @@ type NotificationStore = {
 export const useNotificationStore = create<NotificationStore>((set) => ({
   notifications: [],
   showNotification: (notification) => {
-    const id = crypto.randomUUID();
+    const id =
+      typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
     const durationMs = notification.durationMs ?? 5000;
     set((state) => ({
       notifications: [

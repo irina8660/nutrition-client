@@ -4,7 +4,7 @@ import { apiRoutes } from "./apiRoutes";
 import { useAuthStore } from "@/store/authStore";
 
 export const instance = axios.create({
-  baseURL: getApiBaseUrl(),
+  baseURL: typeof window === "undefined" ? getApiBaseUrl() : "/api-proxy",
   withCredentials: true,
   headers: { "Content-Type": "application/json" },
 });
